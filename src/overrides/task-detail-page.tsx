@@ -241,14 +241,18 @@ export async function TaskDetailPageOverride({ task, slug }: { task: TaskKey; sl
             </div>
 
             <div className="rounded-[1.8rem] bg-[linear-gradient(180deg,#f7fbff_0%,#eef6ff_100%)] p-6">
-              <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0f7ff2]">
-                {isArticle ? 'Article summary' : isClassified ? 'Contact this seller' : 'Business contact'}
-              </div>
-              <p className="mt-4 text-sm leading-7 text-[#5f6d87]">
-                {isArticle
-                  ? 'This premium article layout preserves the same content, schema, and comments while giving the reading surface a stronger branded editorial shell.'
-                  : getMarketplaceExcerpt(post, content, 180)}
-              </p>
+              {!isClassified ? (
+                <>
+                  <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0f7ff2]">
+                    {isArticle ? 'Article summary' : 'Business contact'}
+                  </div>
+                  <p className="mt-4 text-sm leading-7 text-[#5f6d87]">
+                    {isArticle
+                      ? 'This premium article layout preserves the same content, schema, and comments while giving the reading surface a stronger branded editorial shell.'
+                      : getMarketplaceExcerpt(post, content, 180)}
+                  </p>
+                </>
+              ) : null}
 
               {!isArticle ? (
                 <div className="mt-5 space-y-3 text-sm text-[#13213c]">
