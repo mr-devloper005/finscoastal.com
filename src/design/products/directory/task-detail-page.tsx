@@ -89,7 +89,6 @@ export function DirectoryTaskDetailPage({
           >
             ← Back to {taskLabel}
           </Link>
-          {postedDate ? <span className="text-xs font-medium text-slate-500">Posted: {postedDate}</span> : null}
         </div>
 
         <header className="mb-8">
